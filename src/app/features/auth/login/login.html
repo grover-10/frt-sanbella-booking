@@ -1,0 +1,35 @@
+<div class="login-wrapper">
+    <div class="login-card">
+        <h1>SANBELLA</h1>
+        <h2>Iniciar sesión</h2>
+
+        @if (blockedMsg) {
+        <div class="alert alert--danger">{{ blockedMsg }}</div>
+        }
+        @if (errorMsg) {
+        <div class="alert alert--danger">{{ errorMsg }}</div>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+            <div class="field">
+                <label>Correo</label>
+                <input type="email" formControlName="login" placeholder="usuario@email.com">
+            </div>
+            <div class="field">
+                <label>Contraseña</label>
+                <input type="password" formControlName="password">
+            </div>
+            <div class="form-footer">
+                <a routerLink="/auth/forgot-password">¿Olvidé mi contraseña?</a>
+            </div>
+            <button type="submit" class="btn btn--primary" [disabled]="form.invalid || loading">
+                {{ loading ? 'Ingresando...' : 'Ingresar' }}
+            </button>
+            <br>
+            <br>
+            <button type="button" class="btn btn--secondary" (click)="goBooking()">
+                Reservar como invitado
+            </button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="time-picker">
+
+  @if (slots?.length === 0) {
+
+  <p class="text-sm text-gray-400">
+    No hay horarios disponibles para este día.
+  </p>
+
+  } @else {
+
+  <div class="flex flex-wrap gap-2">
+
+    @for (slot of slots; track slot) {
+
+    <button
+      class="rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm transition hover:bg-gray-100 cursor-pointer"
+      [class.border-blue-600]="slot === selected" [class.bg-blue-600]="slot === selected"
+      [class.text-blue-600]="slot === selected" (click)="slotSelected.emit(slot)">
+      {{ slot.hora }}
+    </button>
+
+    }
+
+  </div>
+
+  }
+
+</div>

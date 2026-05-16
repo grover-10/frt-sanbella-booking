@@ -1,0 +1,9 @@
+.time-picker {
+    max-width: 550px;
+    max-height: 400px;
+    white-space: nowrap;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+
+}

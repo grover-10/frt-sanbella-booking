@@ -1,0 +1,102 @@
+<div class="page">
+    <div class="container-form">
+        <h2>{{ isEdit ? 'Editar usuario' : 'Nuevo usuario' }}</h2>
+        <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+
+            <div class="form__row">
+                <div class="field">
+                    <label>Nombres *</label>
+                    <input formControlName="nombres">
+                </div>
+                <div class="field">
+                    <label>Apellidos *</label>
+                    <input formControlName="apellidos">
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Correo *</label>
+                <input type="email" formControlName="correo">
+            </div>
+
+            <div class="form__row">
+                <div class="field">
+                    <label>Tipo de documento</label>
+                    <select formControlName="tipoDocumento">
+                        <option value="">Seleccionar</option>
+                        <option>DNI</option>
+                        <option>Carnet Extranjería</option>
+                        <option>Pasaporte</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>N° de documento</label>
+                    <input formControlName="numeroDocumento">
+                </div>
+            </div>
+
+            <div class="form__row">
+                <div class="field">
+                    <label>N° de celular</label>
+                    <input formControlName="numeroCelular">
+                </div>
+                <div class="field">
+                    <label>Rol *</label>
+                    <select formControlName="rol">
+                        <option value="">Seleccionar</option>
+                        @for (role of roles()?.list; track role) {
+                        <option [value]="role.codigo">{{ role.nombre }}</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="form__row">
+                <div class="field">
+                    <label>Fecha de nacimiento</label>
+                    <input type="date" formControlName="fechaNacimiento">
+                </div>
+            </div>
+
+            @if (!isEdit) {
+            <div class="form__row">
+                <div class="field">
+                    <label>Usuario *</label>
+                    <input type="text" formControlName="usuario">
+                </div>
+                <div class="field">
+                    <label>Contraseña *</label>
+                    <input type="password" formControlName="password">
+                    @if (form.get('password')?.dirty) {
+                    <ul class="password-hints">
+                        <li [class.ok]="!form.get('password')?.errors?.['minLength']">Mínimo 8 caracteres</li>
+                        <li [class.ok]="!form.get('password')?.errors?.['uppercase']">Al menos una mayúscula</li>
+                        <li [class.ok]="!form.get('password')?.errors?.['number']">Al menos un número</li>
+                        <li [class.ok]="!form.get('password')?.errors?.['specialChar']">Al menos un carácter especial
+                        </li>
+                    </ul>
+                    }
+                </div>
+            </div>
+
+            }
+
+            <div class="field">
+                <label>Estado *</label>
+                <select formControlName="estado">
+                    <option value="ACTIVO">Activo</option>
+                    <option value="INACTIVO">Inactivo</option>
+                    <option value="BLOQUEADO">Bloqueado</option>
+                </select>
+            </div>
+
+            <div class="form__actions">
+                <button type="button" class="btn btn--secondary" (click)="cancel()">Cancelar</button>
+                <button type="submit" class="btn btn--primary" [disabled]="form.invalid">
+                    {{ isEdit ? 'Guardar cambios' : 'Crear usuario' }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+</div>

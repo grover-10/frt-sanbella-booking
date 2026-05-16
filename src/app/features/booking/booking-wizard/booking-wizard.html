@@ -1,0 +1,261 @@
+<div class="page-wrapper">
+
+  <h1 class="page-title">
+    SANBELLA RESERVAS
+  </h1>
+
+  <div class="wizard-container">
+
+    <!-- Progress bar -->
+    <div class="wizard-progress">
+
+      @for (s of steps; track s) {
+
+      <div class="wizard__step" [class.wizard__step--active]="currentStep() === s"
+        [class.wizard__step--done]="isDone(s)">
+        {{ s }}
+      </div>
+
+      }
+
+    </div>
+
+    <!-- Servicio -->
+    @if (currentStep() === 'servicio') {
+
+    <div class="step-panel">
+
+      <h3 class="step-title">
+        Selecciona un servicio
+      </h3>
+
+      <div class="container-service" id="scrollbar1">
+
+        @for (s of services(); track s.categoriaId) {
+
+        <div class="service-card" [class.service-card--selected]="selectedService()?.servicioId === s.servicioId"
+          (click)="selectService(s)">
+
+          <strong class="service-name">
+            {{ s.nombre }}
+          </strong>
+
+          <p class="service-category">
+            {{ s.categoriaNombre }}
+          </p>
+
+          <div class="service-meta">
+            <span>S/ {{ s.tarifa }}</span>
+            <span>{{ s.duracion }}</span>
+          </div>
+
+        </div>
+
+        }
+
+      </div>
+
+      <button class="btn" [disabled]="!selectedService()" (click)="loadSlots(); goTo('fecha')">
+        Continuar →
+      </button>
+
+    </div>
+
+    }
+
+    <!-- Fecha -->
+    @if (currentStep() === 'fecha') {
+
+    <div class="step-panel">
+      <div class="step-panel-row">
+
+        <div class="step-panel">
+
+          <h3 class="step-title">
+            Selecciona una fecha
+          </h3>
+
+          <app-calendar [selectedDate]="selectedDate()" (dateSelected)="onDateSelected($event)" />
+
+        </div>
+
+        <div class="step-panel">
+
+          <h3 class="step-title">
+            Elige un horario
+          </h3>
+
+          <app-time-picker [slots]="slots()?.horario" [selected]="selectedSlot()"
+            (slotSelected)="loadSpecialist($event); selectedSlot.set($event)" />
+
+        </div>
+
+      </div>
+
+      <button class="btn" (click)="goTo('especialista')" [disabled]="!selectedSlot()">
+        Continuar →
+      </button>
+    </div>
+
+
+    }
+
+    <!-- Especialista -->
+    @if (currentStep() === 'especialista') {
+
+    <div class="step-panel mt-10">
+
+      <h3 class="step-title">
+        Elige un especialista
+      </h3>
+
+      <div class="specialist-grid">
+
+        <app-specialist-select [specialists]="specialists()" (specialistSelected)="selectedSpecialistId.set($event)" />
+
+      </div>
+
+      <button class="btn" (click)="goTo('datos')" [disabled]="!selectedSpecialistId()">
+        Continuar →
+      </button>
+
+    </div>
+
+    }
+
+    <!-- Datos -->
+    @if (currentStep() === 'datos') {
+
+    <div class="step-panel mt-10">
+
+      <h3 class="step-title">
+        Ingresa tus datos
+      </h3>
+
+      <form class="form" [formGroup]="guestForm">
+
+        <div class="form-row">
+          <div class="form-field">
+
+            <label class="form-label">
+              Nombre *
+            </label>
+
+            <input class="form-input" placeholder="Juan" formControlName="nombres">
+
+          </div>
+
+          <div class="form-field">
+
+            <label class="form-label">
+              Apellidos *
+            </label>
+
+            <input class="form-input" placeholder="Pérez" formControlName="apellidos">
+
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+
+            <label class="form-label">
+              Celular *
+            </label>
+
+            <input class="form-input" placeholder="999999999" formControlName="celular">
+
+          </div>
+
+          <div class="form-field">
+
+            <label class="form-label">
+              Correo *
+            </label>
+
+            <input type="email" class="form-input" placeholder="correo@email.com" formControlName="correo">
+
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+
+            <label class="form-label">
+              Código de validación *
+            </label>
+
+            <input class="form-input" placeholder="Revisa tu correo" formControlName="codigo">
+
+            <small class="form-helper">
+              Se envió un código a tu correo para validar la reserva.
+            </small>
+
+          </div>
+          <div class="form-field"></div>
+        </div>
+
+
+      </form>
+
+      <button class="btn" (click)="goTo('resumen')" [disabled]="guestForm.invalid">
+        Continuar →
+      </button>
+
+    </div>
+
+    }
+
+    <!-- Resumen -->
+    @if (currentStep() === 'resumen') {
+
+    <div class="step-panel mt-10">
+
+      <h3 class="step-title">
+        Resumen de tu reserva
+      </h3>
+
+      <div class="summary">
+
+        <div class="summary-row">
+          <span>Servicio</span>
+          <strong>{{ selectedService()?.nombre}}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Especialista</span>
+          <strong>{{ selectedSpecialistId()}}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Precio</span>
+          <strong>S/ {{ selectedService()?.tarifa}}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Duración</span>
+          <strong>{{ selectedService()?.duracion}} min</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Fecha</span>
+          <strong>{{selectedDate()?.toDateString()}}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Hora</span>
+          <strong>{{selectedSlot()?.hora}}</strong>
+        </div>
+      </div>
+
+      <button class="btn" (click)="confirm()">
+        Confirmar reserva
+      </button>
+
+    </div>
+
+    }
+
+  </div>
+
+</div>

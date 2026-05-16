@@ -1,0 +1,52 @@
+<div class="page">
+    <div class="page__content">
+        <div class="page__header">
+            <h2>Gestión de Usuarios</h2>
+            <a routerLink="new" class="btn btn--primary">+ Nuevo usuario</a>
+        </div>
+        <div class="page__options">
+            <span class="filter-select__label">
+                Rol
+            </span>
+
+            <select class="filter-select__input" [(ngModel)]="selectedRole" (change)="onRoleChange($event)">
+                <option value="">Seleccionar</option>
+                @for (role of roles()?.list; track role) {
+                <option [value]="role.id">{{ role.nombre }}</option>
+                }
+
+            </select>
+        </div>
+        <br>
+        <br>
+        <div class="table-wrapper" id="scrollbar1">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (u of users()?.list; track u.id) {
+                    <tr>
+                        <td>{{ u.nombre }}</td>
+                        <td>
+                            <span class="user-status">
+                                {{ u.codigo }}
+                            </span>
+                        </td>
+                        <td>
+                            <a [routerLink]="['edit', u.id]" class="action-link">Editar</a>
+                            <a [routerLink]="['edit', u.id]" class="action-link">Eliminar</a>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>

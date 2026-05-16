@@ -1,0 +1,49 @@
+<div class="max-w-xs rounded-xl border border-gray-200 p-4">
+
+  <div class="mb-3 flex items-center justify-between font-medium">
+
+    <button class="px-2 text-lg transition hover:text-blue-600" (click)="prevMonth()">
+      ‹
+    </button>
+
+    <span>
+      {{ monthLabel() }}
+    </span>
+
+    <button class="px-2 text-lg transition hover:text-blue-600" (click)="nextMonth()">
+      ›
+    </button>
+
+  </div>
+
+  <div class="grid grid-cols-7 gap-1">
+
+    @for (day of DAYS; track day) {
+
+    <div class="py-1 text-center text-[11px] text-gray-400">
+      {{ day }}
+    </div>
+
+    }
+
+    @for (blank of blanks(); track $index) {
+
+    <div></div>
+
+    }
+
+    @for (date of daysInMonth(); track date.toISOString()) {
+
+    <button class="rounded-md p-1.5 text-center text-sm transition
+                 hover:bg-gray-100
+                 disabled:cursor-not-allowed
+                 disabled:text-gray-300" [class.bg-blue-600]="isSelected(date)" [class.text-white]="isSelected(date)"
+      [disabled]="!isAvailable(date)" (click)="select(date)">
+      {{ date.getDate() }}
+    </button>
+
+    }
+
+  </div>
+
+</div>
