@@ -2,7 +2,7 @@
  * Utilidades de fecha para el sistema SANBELLA
  */
 
-/** Límite máximo de reserva: 15 días calendario — HU-OPER-002 */
+/** Límite máximo de reserva: 15 días calendario */
 export const MAX_BOOKING_DAYS_AHEAD = 15;
 
 export function getMaxBookingDate(): Date {
@@ -21,7 +21,7 @@ export function isDateAvailableForBooking(date: Date): boolean {
 
 /**
  * Comprueba si quedan menos de 2 horas para una cita.
- * Si es así, la anulación suma una falta al cliente — HU-OPER-005.
+ * Si es así, la anulación suma una falta al cliente.
  */
 export function isWithinPenaltyWindow(appointmentDate: Date, appointmentTime: string): boolean {
   const [h, m] = appointmentTime.split(':').map(Number);

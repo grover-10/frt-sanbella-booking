@@ -12,6 +12,7 @@ import { response } from 'express';
 import { single } from 'rxjs';
 import { RolesResponse } from '../../../../core/models/role.model';
 import { User } from '../../../../core/models/user.model';
+import { DocumentsResponse } from '../../../../core/models/document.model';
 
 @Component({
   selector: 'app-user-form',
@@ -31,6 +32,7 @@ export class UserFormComponent implements OnInit {
   isEdit = false;
   services = signal<Service[]>([]);
   roles = signal<RolesResponse | undefined>(undefined);
+  documents = signal<DocumentsResponse | undefined>(undefined);
   selectedServices: string[] = [];
 
   form = this.fb.group({
@@ -44,12 +46,13 @@ export class UserFormComponent implements OnInit {
     usuario: ['', Validators.required],
     password: ['', passwordStrengthValidator()],
     fechaNacimiento: [new Date, Validators.required],
-    estado: ['ACTIVO'],
+    estado: [''],
   });
 
   ngOnInit() {
     const id = this.route.snapshot.params['id'];
     this.loadRoles();
+    this.loadDocuments();
     this.isEdit = !!id;
     if (this.isEdit) {
       this.getUser(id)
@@ -73,7 +76,7 @@ export class UserFormComponent implements OnInit {
     }
     );
   }
-  
+
   toggleService(id: string) {
     const idx = this.selectedServices.indexOf(id);
     if (idx > -1) this.selectedServices.splice(idx, 1);
@@ -104,6 +107,12 @@ export class UserFormComponent implements OnInit {
   loadRoles() {
     this.userService.loadRoles().subscribe(response => {
       this.roles.set(response)
+    })
+  }
+
+  loadDocuments(){
+    this.userService.loadDocuments().subscribe(response => {
+      this.documents.set(response)
     })
   }
 

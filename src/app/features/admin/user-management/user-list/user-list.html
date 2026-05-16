@@ -39,7 +39,7 @@
                         </td>
                         <td>
                             <a [routerLink]="['edit', u.id]" class="action-link">Editar</a>
-                            <a [routerLink]="['edit', u.id]" class="action-link">Eliminar</a>
+                            <a (click)="delete(u.id)" class="action-link">Eliminar</a>
                         </td>
                     </tr>
                     }

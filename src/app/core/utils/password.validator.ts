@@ -1,7 +1,7 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
 /**
- * Valida las reglas de contraseña — HU-SEG-002:
+ * Valida las reglas de contraseña:
  * - Mínimo 8 caracteres
  * - Al menos una letra mayúscula
  * - Al menos un número

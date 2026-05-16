@@ -40,8 +40,7 @@ export class BookingWizardComponent {
     nombres: ['', Validators.required],
     apellidos: ['', Validators.required],
     celular: ['', Validators.required],
-    correo: ['', [Validators.required, Validators.email]],
-    codigo: ['', Validators.required],
+    correo: ['', [Validators.required, Validators.email]]
   });
 
   ngOnInit() {

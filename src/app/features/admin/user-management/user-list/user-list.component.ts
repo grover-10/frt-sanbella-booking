@@ -35,11 +35,15 @@ export class UserListComponent implements OnInit {
   onRoleChange(event: Event): void {
 
     const value = (event.target as HTMLSelectElement).value;
+    this.loadUsers()
+  }
 
-    console.log(value);
-
+  loadUsers() {
     this.http.get<UserResponse>(`${environment.apiUrl}/usuario/load?rolId=${this.selectedRole}`).subscribe(u => this.users.set(u));
+  }
 
+  delete(id: any) {
+    this.http.get<{}>(`${environment.apiUrl}/usuario/delete/${id}`).subscribe(() => this.loadUsers());
   }
 
 }

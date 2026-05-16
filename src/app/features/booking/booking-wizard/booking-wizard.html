@@ -178,24 +178,6 @@
           </div>
         </div>
 
-        <div class="form-row">
-          <div class="form-field">
-
-            <label class="form-label">
-              Código de validación *
-            </label>
-
-            <input class="form-input" placeholder="Revisa tu correo" formControlName="codigo">
-
-            <small class="form-helper">
-              Se envió un código a tu correo para validar la reserva.
-            </small>
-
-          </div>
-          <div class="form-field"></div>
-        </div>
-
-
       </form>
 
       <button class="btn" (click)="goTo('resumen')" [disabled]="guestForm.invalid">

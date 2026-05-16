@@ -24,9 +24,9 @@
                     <label>Tipo de documento</label>
                     <select formControlName="tipoDocumento">
                         <option value="">Seleccionar</option>
-                        <option>DNI</option>
-                        <option>Carnet Extranjería</option>
-                        <option>Pasaporte</option>
+                        @for (document of documents()?.list; track document) {
+                        <option [value]="document.codigo">{{ document.nombre }}</option>
+                        }
                     </select>
                 </div>
                 <div class="field">
@@ -45,7 +45,7 @@
                     <select formControlName="rol">
                         <option value="">Seleccionar</option>
                         @for (role of roles()?.list; track role) {
-                        <option [value]="role.codigo">{{ role.nombre }}</option>
+                        <option [value]="role.id">{{ role.nombre }}</option>
                         }
                     </select>
                 </div>
@@ -84,9 +84,10 @@
             <div class="field">
                 <label>Estado *</label>
                 <select formControlName="estado">
-                    <option value="ACTIVO">Activo</option>
-                    <option value="INACTIVO">Inactivo</option>
-                    <option value="BLOQUEADO">Bloqueado</option>
+                    <option value="">Seleccionar</option>
+                    <option value="USU001">Activo</option>
+                    <option value="USU002">Inactivo</option>
+                    <option value="USU003">Bloqueado</option>
                 </select>
             </div>
 
